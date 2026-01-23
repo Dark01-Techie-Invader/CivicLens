@@ -51,7 +51,7 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 const SizedBox(width: 6),
                 const Text(
-                  "LIVE_FEED_ACTIVE",
+                  "LIVE FEED ACTIVE",
                   style: TextStyle(
                     color: Colors.greenAccent,
                     fontSize: 10,

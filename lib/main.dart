@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart'; // 1. Added DotEnv Import
 import 'core/services/notification_service.dart';
 import 'firebase_options.dart';
 import 'core/router/app_router.dart';
 
-
 void main() async {
-  // Ensure Flutter is ready before calling Firebase
+  // Ensure Flutter is ready before calling Firebase or DotEnv
   WidgetsFlutterBinding.ensureInitialized();
 
   // 1. System UI Setup: Transparent status bar for a modern look
@@ -20,18 +20,24 @@ void main() async {
   ));
 
   try {
-    // 2. Initialize Firebase
+    // 2. Load Environment Variables (API Keys)
+    // This loads the .env file from your assets
+    await dotenv.load(fileName: ".env");
+    debugPrint("SYSTEM_SYNC: Environment variables loaded.");
+
+    // 3. Initialize Firebase
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
 
-
+    // 4. Initialize Notifications
     await NotificationService().init();
 
     debugPrint("SYSTEM_SYNC: Firebase and Notifications initialized.");
   } catch (e) {
     debugPrint("---------------------------------------------------");
     debugPrint("CRITICAL_INIT_ERROR: $e");
+    debugPrint("Note: Ensure .env file exists and is added to pubspec.yaml assets.");
     debugPrint("---------------------------------------------------");
   }
 
@@ -47,6 +53,7 @@ class CivicLensApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Watch the GoRouter provider from your router file
     final router = ref.watch(goRouterProvider);
 
     return MaterialApp.router(
@@ -88,7 +95,7 @@ class CivicLensApp extends ConsumerWidget {
           ),
         ),
 
-        // Card Styles (Modified for 3D Tilt stability)
+        // Card Styles
         cardTheme: CardThemeData(
           color: const Color(0xFF161B22),
           elevation: 0,
@@ -99,7 +106,7 @@ class CivicLensApp extends ConsumerWidget {
           ),
         ),
 
-        // Floating Action Button (Tactical Square-ish look)
+        // Floating Action Button
         floatingActionButtonTheme: FloatingActionButtonThemeData(
           backgroundColor: Colors.orangeAccent,
           foregroundColor: Colors.black,

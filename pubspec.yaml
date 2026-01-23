@@ -41,7 +41,9 @@ dependencies:
   flutter_local_notifications: ^18.0.1
   flutter_native_splash: ^2.4.7
   lottie: ^3.1.0
-
+  animate_do: ^3.3.4
+  confetti: ^0.7.0
+  flutter_dotenv: ^6.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -53,6 +55,7 @@ flutter:
     - assets/images/logo.png
     - assets/map_styles/dark_tech.json
     - assets/videos/login_bg.mp4
+    - .env
 
   fonts:
     - family: Poppins

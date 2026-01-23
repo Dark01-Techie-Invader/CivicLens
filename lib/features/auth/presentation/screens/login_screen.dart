@@ -21,7 +21,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   @override
   void initState() {
     super.initState();
-    // Video Background Initialization
+
     _videoController = VideoPlayerController.asset('assets/videos/login_bg.mp4')
       ..initialize().then((_) {
         _videoController.setLooping(true);
@@ -30,10 +30,10 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         setState(() {});
       });
 
-    // Slow rotation for the logo border
+
     _rotationController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 10), // Slower, more elegant rotation
+      duration: const Duration(seconds: 10),
     )..repeat();
   }
 

@@ -238,7 +238,7 @@ class CommunityTalkScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text("INITIALIZE_THREAD",
+                const Text("Discussion",
                     style: TextStyle(
                         color: Colors.orangeAccent,
                         fontWeight: FontWeight.bold,

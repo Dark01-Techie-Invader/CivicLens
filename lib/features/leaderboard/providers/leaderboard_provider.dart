@@ -5,8 +5,8 @@ import '../../../data/models/user_model.dart';
 final leaderboardProvider = StreamProvider<List<UserModel>>((ref) {
   return FirebaseFirestore.instance
       .collection('users')
-      .orderBy('points', descending: true)
-      .limit(10)
+      .orderBy('reputation', descending: true) // Sorts by XP
+      .limit(20)
       .snapshots()
       .map((snapshot) => snapshot.docs
       .map((doc) => UserModel.fromMap(doc.data(), doc.id))

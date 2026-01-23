@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:civic_lens/features/issues/presentation/screens/tactical_hud.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
@@ -89,7 +90,7 @@ class _ReportIssueScreenState extends ConsumerState<ReportIssueScreen> with Tick
       var response = await http.post(
         Uri.parse('https://api.imgbb.com/1/upload'),
         body: {
-          'key': 'b692441893b49771d12809909d264238',
+          'key': dotenv.env['IMGBB_API_KEY']!,
           'image': base64Image,
           'name': 'report_${DateTime.now().millisecondsSinceEpoch}',
         },
@@ -237,7 +238,7 @@ class _ReportIssueScreenState extends ConsumerState<ReportIssueScreen> with Tick
               children: [
                 Icon(Icons.add_a_photo_rounded, color: Colors.orangeAccent, size: 40),
                 SizedBox(height: 12),
-                Text("CAPTURE_EVIDENCE", style: TextStyle(color: Colors.white38, fontSize: 10, letterSpacing: 1)),
+                Text("CAPTURE EVIDENCE", style: TextStyle(color: Colors.white38, fontSize: 10, letterSpacing: 1)),
               ],
             )
                 : ClipRRect(
@@ -296,7 +297,7 @@ class _ReportIssueScreenState extends ConsumerState<ReportIssueScreen> with Tick
       height: 55,
       child: ElevatedButton(
         onPressed: loading ? null : _handleSubmission,
-        child: const Text("UPLINK_REPORT"),
+        child: const Text("Submit"),
       ),
     );
   }

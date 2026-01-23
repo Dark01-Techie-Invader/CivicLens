@@ -21,7 +21,7 @@ class MyReportsScreen extends ConsumerWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
-          "PERSONAL_SIGNAL_LOG",
+          "PERSONAL SIGNAL LOG",
           style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
@@ -76,7 +76,7 @@ class MyReportsScreen extends ConsumerWidget {
           Icon(Icons.lock_person_outlined, color: Colors.orangeAccent.withOpacity(0.1), size: 80),
           const SizedBox(height: 16),
           const Text(
-              "AUTH_REQUIRED: System access denied.",
+              "AUTH REQUIRED: System access denied.",
               style: TextStyle(color: Colors.white38, fontSize: 10, letterSpacing: 1)
           ),
         ],
@@ -94,7 +94,7 @@ class MyReportsScreen extends ConsumerWidget {
             const Icon(Icons.wifi_off_rounded, color: Colors.redAccent, size: 40),
             const SizedBox(height: 12),
             Text(
-                "SIGNAL_INTERRUPTION: $error",
+                "SIGNAL INTERRUPTION: $error",
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Colors.white38, fontSize: 11, fontFamily: 'monospace')
             ),
@@ -114,7 +114,7 @@ class MyReportsScreen extends ConsumerWidget {
             Icon(Icons.radar_rounded, size: 80, color: Colors.white.withOpacity(0.05)),
             const SizedBox(height: 24),
             const Text(
-              "NO_ACTIVE_SPARKS",
+              "NO ACTIVE SPARKS",
               style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold, letterSpacing: 1),
             ),
             const SizedBox(height: 12),
